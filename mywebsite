@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Advanced Game</title>
+
+<style>
+body{
+text-align:center;
+background:black;
+color:white;
+font-family:Arial;
+}
+
+canvas{
+background:gray;
+border:3px solid white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎮 Dodge the Enemy Game</h1>
+<p>Move with arrow keys. Don't touch red enemy!</p>
+<h2>Score: <span id="score">0</span></h2>
+
+<canvas id="gameCanvas" width="400" height="400"></canvas>
+
+<script>
+
+var canvas = document.getElementById("gameCanvas");
+var ctx = canvas.getContext("2d");
+
+var playerX = 50;
+var playerY = 50;
+
+var enemyX = 300;
+var enemyY = 300;
+
+var score = 0;
+
+// Player movement
+document.addEventListener("keydown", function(e){
+
+if(e.key === "ArrowUp") playerY -= 10;
+if(e.key === "ArrowDown") playerY += 10;
+if(e.key === "ArrowLeft") playerX -= 10;
+if(e.key === "ArrowRight") playerX += 10;
+
+});
+
+// Game loop
+function gameLoop(){
+
+ctx.clearRect(0,0,400,400);
+
+// Draw player
+ctx.fillStyle = "blue";
+ctx.fillRect(playerX, playerY, 30, 30);
+
+// Enemy follows player
+if(enemyX < playerX) enemyX += 2;
+if(enemyX > playerX) enemyX -= 2;
+if(enemyY < playerY) enemyY += 2;
+if(enemyY > playerY) enemyY -= 2;
+
+// Draw enemy
+ctx.fillStyle = "red";
+ctx.fillRect(enemyX, enemyY, 30, 30);
+
+// Collision check
+if(playerX < enemyX+30 &&
+playerX+30 > enemyX &&
+playerY < enemyY+30 &&
+playerY+30 > enemyY){
+
+alert("Game Over! Score: " + score);
+playerX = 50;
+playerY = 50;
+enemyX = 300;
+enemyY = 300;
+score = 0;
+}
+
+score++;
+document.getElementById("score").innerHTML = score;
+
+}
+
+setInterval(gameLoop, 50);
+
+</script>
+
+</body>
+</html>
